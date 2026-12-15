@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voltio — Tecnología</title>
+<style>
+:root{--bg:#f3f4f9;--card:#fff;--ink:#101322;--mut:#626a80;--line:#e2e5ef;--ac:#5b5bf0;--ac2:#14b8d4;--hero:#0f1230;--ok:#16a34a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0c14;--card:#141726;--ink:#eef0f8;--mut:#98a0b5;--line:#232740;--ac:#8087ff;--hero:#161a3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0c14;--card:#141726;--ink:#eef0f8;--mut:#98a0b5;--line:#232740;--ac:#8087ff;--hero:#161a3d;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select{font:inherit;cursor:pointer;border:0}
+.w{max-width:1200px;margin:auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo b{color:var(--ac)}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav a{color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--bg);color:var(--ink)}
+.cartbtn{background:var(--ac);color:#fff;padding:9px 16px;border-radius:12px;font-weight:700;white-space:nowrap}
+.hero{margin:20px 0}
+.hero .box{background:radial-gradient(900px 400px at 85% 0,#5b5bf055,transparent),radial-gradient(600px 300px at 0 100%,#14b8d433,transparent),var(--hero);color:#fff;border-radius:28px;padding:clamp(28px,6vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.05;letter-spacing:-1.5px}
+.hero h1 span{background:linear-gradient(90deg,#8d93ff,#4fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:14px 0 22px;color:#c5c9e6;max-width:480px}
+.sbox{display:flex;background:#fff;border-radius:16px;padding:5px;max-width:480px}
+.sbox input{flex:1;min-width:0;border:0;outline:0;padding:11px 14px;font:inherit;background:none;color:#101322}
+.sbox button{background:var(--ac);color:#fff;border-radius:12px;padding:0 18px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats div{background:#ffffff14;border:1px solid #ffffff22;border-radius:18px;padding:18px}
+.stats b{display:block;font-size:26px}.stats small{color:#c5c9e6}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cta a{color:#fff;border:1px solid #ffffff44;padding:9px 16px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:600}
+h2.t{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.8px;margin:54px 0 6px}
+p.sub{color:var(--mut);margin-bottom:20px;max-width:640px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{border-radius:20px;padding:22px 16px;color:#fff;font-weight:700;text-align:left;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile small{font-weight:400;opacity:.85}
+.shop{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+.filters{position:sticky;top:calc(80px + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.filters h4{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:0 0 8px}
+.chip{display:block;width:100%;text-align:left;background:none;color:var(--ink);padding:9px 12px;border-radius:10px}
+.chip.on{background:var(--ac);color:#fff}
+.filters input[type=range]{width:100%;accent-color:var(--ac)}
+.filters select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sw{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px #0002}
+.img{aspect-ratio:16/11;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;position:relative}
+.img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tag{position:absolute;top:10px;left:10px;background:#ef4444;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;z-index:1;letter-spacing:0}
+.body{padding:14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.cat{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.7px}
+.name{font-weight:700}.spec{font-size:13px;color:var(--mut);flex:1}
+.easy{display:none;font-size:13px;background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:10px;padding:8px 10px;margin-top:6px}
+body.simple .easy{display:block}
+.price{font-size:21px;font-weight:800;margin-top:6px}.price s{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
+.add{margin-top:8px;background:var(--ink);color:var(--bg);padding:10px;border-radius:12px;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+.adv{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:320px 1fr;gap:26px}
+.adv label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.adv select{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.adv button.go{margin-top:16px;width:100%;background:var(--ac);color:#fff;padding:12px;border-radius:12px;font-weight:700}
+.res{display:grid;gap:10px;align-content:start}
+.res .it{display:flex;gap:12px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px}
+.res small{color:var(--mut);display:block}
+.res button{background:var(--ac);color:#fff;padding:8px 14px;border-radius:10px;font-weight:600;white-space:nowrap}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column}
+.pf h3{font-size:18px}.pf p{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.pf ul{list-style:none;padding:0;margin:0 0 12px;flex:1;font-size:14px}
+.pf li{padding:5px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.pf button{background:var(--bg);color:var(--ink);padding:10px;border-radius:12px;font-weight:700;border:1px solid var(--line)}
+.learn{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 14%,var(--card)),var(--card));border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,40px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 26px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;color:var(--mut)}
+.steps b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.steps i{font-style:normal;color:var(--ac);font-weight:800;font-size:22px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.learn h3{margin:0 0 10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:12px 16px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--mut);font-size:14px;margin-top:8px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:30px 18px 44px;text-align:center;color:var(--mut);font-size:14px}
+.shade{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:.2s;z-index:30}.shade.on{opacity:1;pointer-events:auto}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);z-index:31;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#cart.on{transform:none}
+#cart h2{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:18px}
+#cart h2 button{background:none;color:var(--ink);font-size:22px}
+#items{flex:1;overflow:auto;padding:10px 20px}
+.row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row>div:first-child{flex:1;min-width:0}.row small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.foot{padding:18px 20px;border-top:1px solid var(--line)}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:12px}
+.pay{width:100%;background:var(--ok);color:#fff;padding:13px;border-radius:12px;font-weight:700}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,100px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;transition:.25s;z-index:40}.toast.on{transform:translate(-50%,0)}
+@media(max-width:860px){.hero .box,.adv,.two{grid-template-columns:1fr}.shop{grid-template-columns:1fr}.filters{position:static}.fc{display:flex;gap:6px;overflow-x:auto}.chip{width:auto;white-space:nowrap;border:1px solid var(--line)}}
+
+.ann{background:var(--ink);color:var(--bg);text-align:center;padding:7px 12px;font-size:13px;font-weight:600;padding-top:calc(7px + env(safe-area-inset-top,0px))}
+.ib{background:var(--bg);color:var(--ink);border:1px solid var(--line);width:40px;height:40px;border-radius:12px;font-size:17px}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:-14px 0 0;position:relative;z-index:2;padding:0 14px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px #0001}.perk b{display:block;color:var(--ac)}.perk span{color:var(--mut);font-size:14px}
+.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:#0006;color:#fff;font-size:17px;z-index:2;backdrop-filter:blur(4px)}.fav.on{background:#ef4444}
+.img{cursor:pointer}.stk{position:absolute;bottom:8px;left:10px;font-size:11px;background:#fff;color:#b45309;padding:2px 9px;border-radius:99px;z-index:1;letter-spacing:0;text-transform:none}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.fld{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:8px;font:inherit}
+.sumln{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:6px}
+.foot{max-height:62vh;overflow:auto}.pay{display:flex;justify-content:center;gap:8px}
+.mdl{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:#000a}.mdl.on{display:flex}
+.mbox{background:var(--card);border-radius:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:18px;position:relative}
+.mbox h3{font-size:22px;margin:14px 0 4px}.mx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#0008;color:#fff;z-index:3;font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pills span{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.trk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}.trk .sbox{border:1px solid var(--line);background:var(--bg)}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px;text-align:center;font-size:13px;color:var(--mut)}
+.stp div{border-top:5px solid var(--line);padding-top:8px}.stp .ok{border-color:var(--ok);color:var(--ink);font-weight:700}
+.ctc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.ctc div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;color:var(--mut)}.ctc b{display:block;color:var(--ink)}
+.card{animation:up .4s both}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+[hidden]{display:none!important}
+#cart{top:auto;right:auto;left:50%;bottom:0;width:min(540px,100%);max-height:92vh;border-radius:26px 26px 0 0;transform:translate(-50%,105%);box-shadow:0 -12px 50px #0005}
+#cart.on{transform:translate(-50%,0)}
+.chd{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 6px}.chd b{font-size:20px;letter-spacing:-.4px}.chd button{background:var(--bg);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:20px}
+.sp{display:flex;gap:6px;list-style:none;padding:8px 20px 0;margin:0;font-size:12px;color:var(--mut)}.sp li{flex:1;border-top:4px solid var(--line);padding-top:5px}.sp li.on{border-color:var(--ac);color:var(--ink);font-weight:700}.sp li.dn{border-color:var(--ok)}
+.cbd{flex:1;overflow:auto;padding:14px 20px}
+.opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}.opt small{display:block;color:var(--mut)}.opt input{accent-color:var(--ac)}.opt:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,transparent)}
+.cpn{display:flex;gap:8px;margin-top:14px}.cpn .fld{margin:0}
+.bk{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px 16px;border-radius:12px;font-weight:700}
+.cft{display:flex;gap:8px;align-items:center;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.cft>div{flex:1;min-width:0}.cft small{display:block;color:var(--mut);font-size:12px}.cft b{font-size:22px}.cft .pay{width:auto;flex:none;padding:12px 18px;background:var(--ac)}
+.ebtn{display:none;position:absolute;bottom:8px;right:8px;z-index:3;background:#fff;color:#111;padding:6px 11px;border-radius:10px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none}
+body.edit .ebtn{display:block}body.edit .card{outline:2px dashed var(--ac);outline-offset:-2px}body.edit #ed{background:var(--ac);color:#fff}
+.eb{display:grid;gap:10px;margin-top:12px}.eb .bk{width:100%}
+</style>
+</head>
+<body>
+<div class="ann" id="ann"></div>
+<header><div class="w bar">
+<div class="logo">Volt<b>io</b></div>
+<nav><a href="#tienda">Tienda</a><a href="#asesor">Asesor</a><a href="#perfiles">Recomendados</a><a href="#guia">Guía</a><a href="#pedido">Mi pedido</a><a href="#ayuda">Ayuda</a></nav>
+<button class="ib" id="ed" aria-label="Modo edición" title="Editar imágenes">✎</button>
+<button class="ib" id="th" aria-label="Cambiar tema">☾</button>
+<button class="cartbtn" id="open">Carrito (<span id="n">0</span>)</button>
+</div></header>
+
+<div class="w">
+<section class="hero"><div class="box">
+<div>
+<h1>Elige tu próxima tecnología <span>sin complicarte.</span></h1>
+<p>Celulares, consolas, laptops y más. Te ayudamos a escoger lo que de verdad necesitas, en palabras simples.</p>
+<div class="sbox"><input id="q" type="search" placeholder="Busca un producto…"><button id="go">Buscar</button></div>
+<div class="cta"><a href="#asesor">Encuentra el mío en 1 minuto</a><a href="#guia">No sé de tecnología</a></div>
+</div>
+<div class="stats"><div><b>12 meses</b><small>de garantía</small></div><div><b>Gratis</b><small>envío desde $999</small></div><div><b>12 MSI</b><small>pagos sin intereses</small></div><div><b>30 días</b><small>para devolver</small></div></div>
+</div></section>
+
+<div class="perks"><div class="perk"><b>Envío gratis</b><span>En compras desde $999</span></div><div class="perk"><b>12 MSI</b><span>Con tarjetas participantes</span></div><div class="perk"><b>Asesoría real</b><span>Te ayudamos por WhatsApp</span></div><div class="perk"><b>30 días</b><span>Para devolver sin drama</span></div></div>
+<div class="tiles" style="margin-top:22px" id="tiles"></div>
+
+<h2 class="t" id="tienda">Tienda</h2>
+<p class="sub">Filtra por categoría y precio. Activa “palabras simples” para ver qué significa cada producto.</p>
+<div class="shop">
+<div class="filters">
+<h4>Categoría</h4><div class="fc" id="chips"></div>
+<h4 style="margin-top:16px">Precio máximo: <span id="pv"></span></h4><input type="range" id="pr" min="500" max="35000" step="500" value="35000">
+<h4 style="margin-top:16px">Ordenar</h4><select id="sort"><option value="0">Destacados</option><option value="1">Menor precio</option><option value="2">Mayor precio</option></select>
+<label class="sw"><input type="checkbox" id="simple"> Explicar en palabras simples</label>
+</div>
+<div class="grid" id="grid"></div>
+</div>
+
+<h2 class="t" id="asesor">Asesor: dinos qué necesitas</h2>
+<p class="sub">Dos preguntas y te mostramos las mejores opciones para ti.</p>
+<div class="adv">
+<div>
+<label>¿Para qué lo vas a usar más?</label>
+<select id="uso"><option value="e">Estudiar</option><option value="t">Trabajar</option><option value="j">Jugar</option><option value="f">Tomar fotos y video</option><option value="m">Escuchar música</option><option value="d">Hacer deporte</option><option value="b">Uso básico y familiar</option></select>
+<label>¿Cuánto quieres gastar como máximo?</label>
+<select id="pres"><option value="2000">Hasta $2,000</option><option value="6000">Hasta $6,000</option><option value="15000" selected>Hasta $15,000</option><option value="99999">Sin límite</option></select>
+<button class="go" id="adv">Recomiéndame</button>
+</div>
+<div class="res" id="res"><p style="color:var(--mut)">Elige tus opciones y pulsa “Recomiéndame”.</p></div>
+</div>
+
+<h2 class="t" id="perfiles">Recomendados según tu perfil</h2>
+<p class="sub">Combos pensados para cada persona. Agrega todo con un clic.</p>
+<div class="prof" id="prof"></div>
+
+<h2 class="t" id="guia">Guía para quien no sabe de tecnología</h2>
+<p class="sub">Sin tecnicismos. Lee esto primero y comprarás con confianza.</p>
+<div class="learn">
+<div class="steps">
+<div><i>1</i><b>Piensa en el uso, no en la marca</b>¿Para qué lo quiero? Llamadas y WhatsApp piden mucho menos que editar video o jugar.</div>
+<div><i>2</i><b>Fija un presupuesto</b>Decide cuánto gastar antes de mirar. Lo más caro no siempre es lo mejor para ti.</div>
+<div><i>3</i><b>Mira 3 datos clave</b>Memoria, almacenamiento y batería. Con eso evitas la mayoría de los errores.</div>
+<div><i>4</i><b>Revisa garantía y soporte</b>Un buen respaldo vale más que un descuento pequeño.</div>
+</div>
+<div class="two">
+<div><h3>Qué significa cada palabra</h3>
+<details><summary>Memoria RAM</summary><p>Es la “mesa de trabajo” del equipo. Más RAM permite tener muchas apps abiertas sin que se ponga lento. Celular: 6 a 8 GB está bien. Laptop: mínimo 8 GB, ideal 16 GB.</p></details>
+<details><summary>Almacenamiento (GB / TB)</summary><p>Es el “clóset” donde guardas fotos, apps y juegos. 128 GB alcanza para uso normal; si grabas mucho video o instalas juegos, elige 256 GB o más. 1 TB son 1,000 GB.</p></details>
+<details><summary>Procesador</summary><p>Es el “cerebro”. Uno más potente es más rápido, pero también más caro. Para redes sociales y videos, uno de gama media basta.</p></details>
+<details><summary>Pantalla: AMOLED y Hz</summary><p>AMOLED da colores vivos y negros profundos. Los Hz indican qué tan fluida se ve: 60 es normal, 90 o 120 se siente más suave al deslizar y jugar.</p></details>
+<details><summary>Batería (mAh)</summary><p>Más mAh suele significar más horas de uso. En un celular, 5,000 mAh normalmente dura todo el día.</p></details>
+<details><summary>5G, Wi‑Fi y Bluetooth</summary><p>5G es internet móvil más rápido (si tu zona lo tiene). Wi‑Fi es internet en casa. Bluetooth conecta sin cables audífonos, relojes y bocinas.</p></details>
+</div>
+<div><h3>Cómo elegir según el producto</h3>
+<details><summary>Celulares</summary><p>Fíjate en batería, cámara y al menos 128 GB. Para uso diario no necesitas el modelo más caro; los de gama media rinden muy bien.</p></details>
+<details><summary>Consolas</summary><p>La versión con disco permite comprar juegos físicos y revenderlos; la digital cuesta menos pero solo usa descargas. Revisa que tus juegos favoritos existan en esa consola.</p></details>
+<details><summary>Laptops y tablets</summary><p>Para escuela y oficina: 8 a 16 GB de RAM y disco SSD. Solo si juegas o editas video vale la pena una laptop gamer.</p></details>
+<details><summary>Audífonos y accesorios</summary><p>Si viajas o trabajas con ruido, la cancelación de ruido hace gran diferencia. Un buen cargador y una funda protegen tu inversión.</p></details>
+<details><summary>Errores comunes al comprar</summary><p>Pagar de más por funciones que no usarás, ignorar el almacenamiento, no revisar compatibilidad (cargadores, controles) y no preguntar por la garantía.</p></details>
+</div>
+</div>
+</div>
+<h2 class="t rv" id="pedido">Rastrea tu pedido</h2>
+<p class="sub">Escribe el número que recibiste al finalizar tu compra (ej. V-1234).</p>
+<div class="trk rv"><div class="sbox"><input id="tk" placeholder="V-0000"><button id="tkb">Consultar</button></div><div id="tkr"></div></div>
+<h2 class="t rv" id="ayuda">Preguntas frecuentes</h2>
+<div class="rv"><details><summary>¿Cómo se paga?</summary><p>Con tarjeta (hasta 12 meses sin intereses), transferencia o efectivo contra entrega o en tienda.</p></details>
+<details><summary>¿Cuánto tarda el envío?</summary><p>De 2 a 5 días hábiles. Es gratis desde $999; abajo de eso cuesta $99.</p></details>
+<details><summary>¿Puedo devolver un producto?</summary><p>Sí, tienes 30 días si está en buen estado y con su caja. Todos incluyen 12 meses de garantía.</p></details>
+<details><summary>No sé cuál elegir, ¿me ayudan?</summary><p>Claro: usa el Asesor, la guía para principiantes o escríbenos por WhatsApp.</p></details></div>
+<h2 class="t rv">Horarios y contacto</h2>
+<div class="ctc rv"><div><b>Horario</b>Lun–Sáb 9:00–20:00<br>Dom 10:00–16:00</div><div><b>WhatsApp</b>Atención y pedidos<br><a href="#" id="wal" style="color:var(--ac)">Escríbenos</a></div><div><b>Tienda</b>Recoge tu pedido en sucursal (sin costo).</div></div>
+</div>
+
+<footer>© 2026 Voltio · Precios en MXN, IVA incluido · Los productos y precios son de ejemplo</footer>
+
+<div class="shade" id="shade"></div>
+<aside id="cart" role="dialog" aria-label="Compra">
+<div class="chd"><b id="ct">Tu bolsa</b><button id="close" aria-label="Cerrar">×</button></div>
+<ol class="sp"><li>Bolsa</li><li>Entrega</li><li>Pago</li></ol>
+<div class="cbd">
+<section id="s1"><div id="items"></div><div class="cpn"><input class="fld" id="cpn" placeholder="Código de descuento"><button class="bk" id="cpb">Aplicar</button></div></section>
+<section id="s2" hidden><label class="opt"><input type="radio" name="ent" value="d" checked><span><b>A domicilio</b><small>2–5 días · gratis desde $999</small></span></label><label class="opt"><input type="radio" name="ent" value="r"><span><b>Recoger en tienda</b><small>Sin costo · te avisamos cuando esté listo</small></span></label>
+<input class="fld" id="nom" placeholder="Tu nombre" autocomplete="name" style="margin-top:8px"><input class="fld" id="tel" inputmode="tel" placeholder="Teléfono / WhatsApp (10 dígitos)" autocomplete="tel"><input class="fld" id="adr" placeholder="Calle, número y colonia" autocomplete="street-address"></section>
+<section id="s3" hidden><label class="opt"><input type="radio" name="pm" value="Tarjeta (hasta 12 MSI)" checked><span><b>Tarjeta</b><small>Hasta 12 MSI</small></span></label><label class="opt"><input type="radio" name="pm" value="Transferencia"><span><b>Transferencia</b></span></label><label class="opt"><input type="radio" name="pm" value="Efectivo"><span><b>Efectivo</b><small>Al recibir o en tienda</small></span></label>
+<textarea class="fld" id="nt" rows="2" placeholder="Notas (opcional)" style="margin-top:8px"></textarea><div id="rv"></div></section>
+</div>
+<div class="cft"><div><small id="shp"></small><b id="tot">$0</b></div><button class="bk" id="bk">Atrás</button><button class="pay" id="pay">Continuar</button></div></aside>
+<div class="mdl" id="md"><div class="mbox"><button class="mx" id="mx" aria-label="Cerrar">×</button><div id="mb"></div></div></div>
+<div class="mdl" id="em"><div class="mbox"><button class="mx" id="emx" aria-label="Cerrar">×</button><div id="eb"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Para fotos reales, pon la ruta o URL en "img". Vacío = color de la categoría.
+const CATS={Celulares:["#4f46e5","#7c3aed"],Consolas:["#dc2626","#f97316"],Laptops:["#0891b2","#2563eb"],Audio:["#db2777","#9333ea"],Smartwatch:["#059669","#0d9488"],Accesorios:["#475569","#64748b"]};
+const P=[
+{n:"Nova X Pro 256 GB",c:"Celulares",p:14999,o:16999,s:"AMOLED 6.7″ · Cámara 108 MP · 5G",e:"Un celular de gama alta: fotos muy nítidas y rápido para todo.",u:"fte",t:"Oferta",img:""},
+{n:"Nova Lite 128 GB",c:"Celulares",p:5499,s:"Pantalla 6.5″ 90 Hz · 5000 mAh",e:"Sencillo y con buena batería. Perfecto para WhatsApp, redes y llamadas.",u:"bte",img:""},
+{n:"Zenith Fold 512 GB",c:"Celulares",p:29999,s:"Plegable 7.6″ · Carga 45 W",e:"Se abre como libro y se vuelve tablet. Para quien quiere lo más novedoso.",u:"tf",t:"Nuevo",img:""},
+{n:"Pixelo 8a 128 GB",c:"Celulares",p:9799,s:"Procesador Tensor · 7 años de updates",e:"Muy buenas fotos y se mantiene actualizado por muchos años.",u:"fbe",img:""},
+{n:"Consola Arcadia 5 Disco",c:"Consolas",p:11499,s:"SSD 1 TB · 4K 120 fps · Control incluido",e:"Para jugar con gráficos espectaculares. Usa juegos en disco o descargados.",u:"j",t:"Popular",img:""},
+{n:"Consola Arcadia 5 Digital",c:"Consolas",p:9499,o:10499,s:"SSD 825 GB · Solo digital",e:"Igual de potente, pero solo con juegos descargados. Cuesta menos.",u:"j",t:"Oferta",img:""},
+{n:"Portátil Switchy OLED",c:"Consolas",p:7999,s:"OLED 7″ · Modo portátil y TV",e:"Juegas en casa o de viaje. Ideal para jugar en familia.",u:"jb",img:""},
+{n:"Control Pro Inalámbrico",c:"Consolas",p:1599,s:"Gatillos adaptativos · 40 h",e:"Un control extra para jugar acompañado.",u:"j",img:""},
+{n:"Laptop Aero 14 i7",c:"Laptops",p:18999,s:"16 GB RAM · 512 GB SSD · 2.8K",e:"Ligera y rápida para la oficina, la escuela y editar un poco.",u:"te",img:""},
+{n:"Laptop Gamer Titan 16",c:"Laptops",p:32999,o:35999,s:"RTX 4060 · 32 GB · 165 Hz",e:"Máxima potencia para jugar y editar video. Es grande y pesada.",u:"jt",t:"Oferta",img:""},
+{n:"Tablet Slate 11″",c:"Laptops",p:6999,s:"128 GB · Lápiz compatible",e:"Cómoda para leer, ver series y tomar apuntes a mano.",u:"eb",img:""},
+{n:"Audífonos Pulse ANC",c:"Audio",p:3299,s:"Cancelación de ruido · 30 h",e:"Silencian el ruido de fuera para que te concentres o disfrutes tu música.",u:"mte",t:"Popular",img:""},
+{n:"Earbuds Air 3",c:"Audio",p:1799,s:"Bluetooth 5.3 · Estuche con carga",e:"Audífonos pequeños sin cables, fáciles de llevar a todos lados.",u:"mdb",img:""},
+{n:"Bocina Boom Mini",c:"Audio",p:1199,s:"IP67 · 12 h",e:"Bocina que resiste el agua y el polvo. Música en la alberca o el parque.",u:"mb",img:""},
+{n:"Reloj Fit Band 9",c:"Smartwatch",p:1499,s:"GPS · Sueño · 14 días de batería",e:"Cuenta pasos, mide el sueño y casi no hay que cargarlo.",u:"db",img:""},
+{n:"Reloj Orbit Pro",c:"Smartwatch",p:5999,s:"AMOLED · Llamadas · Deporte",e:"Contesta llamadas desde la muñeca y registra tus entrenamientos.",u:"dt",t:"Nuevo",img:""},
+{n:"Cargador GaN 65 W",c:"Accesorios",p:549,s:"2 USB‑C + 1 USB‑A",e:"Carga rápido varios aparatos a la vez con un solo enchufe.",u:"tebm",img:""},
+{n:"Power Bank 20,000 mAh",c:"Accesorios",p:799,s:"Carga rápida 22.5 W",e:"Una batería extra para cuando no hay enchufe cerca.",u:"ebfd",img:""},
+{n:"Funda + Mica Nova X",c:"Accesorios",p:299,s:"Protección reforzada",e:"Protege tu celular de golpes y rayones.",u:"bf",img:""},
+{n:"Teclado Mecánico RGB",c:"Accesorios",p:1299,s:"Switches rojos · Español",e:"Teclas cómodas para escribir mucho o jugar.",u:"jt",img:""}
+];
+const R=[
+{t:"Estudiantes",d:"Para estudiar sin gastar de más.",i:[1,10,12,17]},
+{t:"Trabajo y oficina",d:"Productividad y comodidad.",i:[8,11,16,19]},
+{t:"Gamers",d:"Para jugar al máximo.",i:[4,7,11,19]},
+{t:"Familia",d:"Fácil de usar para todos.",i:[1,6,13,18]},
+{t:"Fotografía",d:"Captura recuerdos con calidad.",i:[0,3,17,18]}
+];
+const $=id=>document.getElementById(id),fmt=v=>"$"+v.toLocaleString("es-MX");
+const ls={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const WA="520000000000"; // cambia por tu número de WhatsApp con lada
+const USO={e:"Estudiar",t:"Trabajar",j:"Jugar",f:"Fotos y video",m:"Música",d:"Deporte",b:"Uso básico"};
+let cat="Todos",cart=ls.g("vt_c",{}),favs=ls.g("vt_f",[]),orders=ls.g("vt_o",[]);
+const grad=c=>`linear-gradient(135deg,${CATS[c][0]},${CATS[c][1]})`;
+function chips(){$("chips").innerHTML=["Todos","Favoritos",...Object.keys(CATS)].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+ $("tiles").innerHTML=Object.keys(CATS).map(c=>`<button class="tile" style="background:${grad(c)}" data-c="${c}">${c}<small>${P.filter(x=>x.c===c).length} productos</small></button>`).join("")}
+function render(){
+ const q=$("q").value.toLowerCase().trim(),s=$("sort").value,m=+$("pr").value;$("pv").textContent=fmt(m);
+ let l=P.map((x,i)=>({...x,i})).filter(x=>(cat==="Todos"||(cat==="Favoritos"?favs.includes(x.i):x.c===cat))&&x.p<=m&&(x.n+x.c+x.s).toLowerCase().includes(q));
+ if(s==="1")l.sort((a,b)=>a.p-b.p);if(s==="2")l.sort((a,b)=>b.p-a.p);
+ $("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="img" data-o="${x.i}" style="background:${grad(x.c)}"><button class="ebtn" data-e="${x.i}">📷 Imagen</button><button class="fav ${favs.includes(x.i)?"on":""}" data-f="${x.i}" aria-label="Favorito">♥</button>${x.i%5===3?`<span class="stk">¡Pocas piezas!</span>`:""}${x.t?`<span class="tag">${x.t}</span>`:""}${x.img?`<img src="${x.img}" alt="${x.n}">`:x.c}</div><div class="body"><span class="cat">${x.c}</span><div class="name" data-o="${x.i}" style="cursor:pointer">${x.n}</div><div class="spec">${x.s}</div><div class="easy">${x.e}</div><div class="price">${fmt(x.p)}${x.o?`<s>${fmt(x.o)}</s>`:""}</div><button class="add" data-i="${x.i}">Agregar al carrito</button></div></article>`).join(""):'<div class="empty">No encontramos productos con esos filtros.</div>';
+}
+function advise(){
+ const u=$("uso").value,b=+$("pres").value;
+ const l=P.map((x,i)=>({...x,i})).filter(x=>x.u.includes(u)&&x.p<=b).sort((a,b)=>b.p-a.p).slice(0,3);
+ $("res").innerHTML=l.length?l.map(x=>`<div class="it"><div><b>${x.n}</b> · ${fmt(x.p)}<small>${x.e}</small></div><button data-i="${x.i}">Agregar</button></div>`).join(""):'<p style="color:var(--mut)">No hay opciones con ese presupuesto. Prueba subirlo un poco.</p>';
+}
+function add(i,q){cart[i]=(cart[i]||0)+(q||1);cartUI()}
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1600)}
+function panel(o){if(o)go(1);$("cart").classList.toggle("on",o);$("shade").classList.toggle("on",o)}
+function pick(c){cat=c;chips();render();document.getElementById("tienda").scrollIntoView()}
+$("prof").innerHTML=R.map((r,k)=>`<div class="pf"><h3>${r.t}</h3><p>${r.d}</p><ul>${r.i.map(i=>`<li><span>${P[i].n}</span><span>${fmt(P[i].p)}</span></li>`).join("")}</ul><button data-k="${k}">Agregar combo · ${fmt(r.i.reduce((a,i)=>a+P[i].p,0))}</button></div>`).join("");
+$("prof").onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){R[k].i.forEach(i=>add(i));toast("Combo agregado: "+R[k].t)}};
+document.body.onclick=e=>{const c=e.target.closest("[data-c]");if(c&&(c.classList.contains("chip")||c.classList.contains("tile")))pick(c.dataset.c)};
+$("grid").onclick=e=>{const t=e.target,ed=t.closest("[data-e]"),f=t.closest("[data-f]"),a=t.closest("[data-i]"),o=t.closest("[data-o]");
+ if(ed)openE(+ed.dataset.e);else if(f){const i=+f.dataset.f,k=favs.indexOf(i);k<0?favs.push(i):favs.splice(k,1);ls.s("vt_f",favs);render();toast(k<0?"Guardado en favoritos":"Quitado de favoritos")}
+ else if(a){add(a.dataset.i);toast("Agregado: "+P[a.dataset.i].n)}else if(o)openM(+o.dataset.o)};
+function openM(i){const x=P[i];$("mb").innerHTML=`<div class="img" style="background:${grad(x.c)};border-radius:16px;aspect-ratio:16/8;cursor:default">${x.img?`<img src="${x.img}" alt="${x.n}">`:x.c}</div><h3>${x.n}</h3><div class="cat">${x.c}</div><p style="margin:8px 0">${x.e}</p><p style="color:var(--mut);font-size:14px">${x.s}</p><div class="pills">${[...x.u].map(k=>`<span>${USO[k]}</span>`).join("")}</div><div class="price">${fmt(x.p)}${x.o?`<s>${fmt(x.o)}</s>`:""} <small style="font-size:13px;color:var(--mut);font-weight:400">o 12 MSI de ${fmt(Math.ceil(x.p/12))}</small></div><button class="add" style="width:100%" data-i="${i}">Agregar al carrito</button>`;$("md").classList.add("on")}
+$("mb").onclick=e=>{const a=e.target.closest("[data-i]");if(a){add(a.dataset.i);toast("Agregado: "+P[a.dataset.i].n);$("md").classList.remove("on")}};
+$("mx").onclick=()=>$("md").classList.remove("on");$("md").onclick=e=>{if(e.target.id==="md")$("md").classList.remove("on")};
+$("res").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){add(i);toast("Agregado: "+P[i].n)}};
+$("items").onclick=e=>{const m=e.target.dataset.m,p=e.target.dataset.p;if(p)cart[p]++;if(m&&--cart[m]<=0)delete cart[m];cartUI()};
+$("q").oninput=render;$("go").onclick=()=>{render();document.getElementById("tienda").scrollIntoView()};$("sort").onchange=render;$("pr").oninput=render;
+$("simple").onchange=e=>document.body.classList.toggle("simple",e.target.checked);
+$("adv").onclick=advise;
+$("open").onclick=()=>panel(true);$("close").onclick=$("shade").onclick=()=>panel(false);
+let step=1,cp=0;
+const IM=ls.g("vt_img",{});P.forEach(x=>{if(IM[x.n])x.img=IM[x.n]});
+function saveIm(){
+  try{localStorage.setItem("vt_img",JSON.stringify(IM))}catch(e){return false}
+  fetch("/api/voltio/images",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(IM)}).catch(()=>{});
+  return true
+}
+function setImg(i,v){const k=P[i].n,old=IM[k];v?IM[k]=v:delete IM[k];
+ if(!saveIm()){old?IM[k]=old:delete IM[k];toast("Sin espacio: usa una imagen más chica o una URL");return false}
+ P[i].img=v||"";render();openE(i);return true}
+function openE(i){const x=P[i];$("eb").innerHTML=`<h3>Imagen de ${x.n}</h3><div class="img" style="background:${grad(x.c)};border-radius:16px;aspect-ratio:16/9;cursor:default;margin-top:10px">${x.img?`<img src="${x.img}" alt="">`:x.c}</div>
+<div class="eb"><label class="bk" style="text-align:center;cursor:pointer">📁 Subir desde tu dispositivo<input type="file" accept="image/*" id="ef" hidden></label>
+<div class="cpn" style="margin:0"><input class="fld" id="eu" placeholder="o pega la URL de una imagen (https://…)"><button class="bk" id="eub">Usar</button></div>
+<button class="bk" id="erm" ${x.img?"":"disabled"}>Quitar imagen</button></div>
+<p style="color:var(--mut);font-size:12px;margin-top:10px">Se guarda en este navegador. Las fotos subidas se reducen automáticamente.</p>`;
+ $("em").classList.add("on");
+ $("ef").onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*m;c.height=im.height*m;c.getContext("2d").drawImage(im,0,0,c.width,c.height);setImg(i,c.toDataURL("image/jpeg",.82))};im.onerror=()=>toast("No se pudo leer la imagen");im.src=r.result};r.readAsDataURL(fl)};
+ $("eub").onclick=()=>{const u=$("eu").value.trim();if(!/^https?:\/\//i.test(u))return toast("La URL debe empezar con https://");setImg(i,u.replace(/"/g,"%22"))};
+ $("erm").onclick=()=>setImg(i,"")}
+$("emx").onclick=()=>$("em").classList.remove("on");$("em").onclick=e=>{if(e.target.id==="em")$("em").classList.remove("on")};
+$("ed").onclick=()=>{const o=document.body.classList.toggle("edit");toast(o?"Modo edición: toca “📷 Imagen” en un producto":"Modo edición desactivado")};
+const E=()=>document.querySelector("input[name=ent]:checked").value;
+function calc(){let t=0;for(const i in cart)t+=P[i].p*cart[i];const d=cp?Math.round(t*.1):0,dom=E()==="d",sh=dom&&t-d>0&&t-d<999?99:0;return{t,d,sh,dom,tot:t-d+sh}}
+function cartUI(){const ids=Object.keys(cart);let n=0;
+ $("items").innerHTML=ids.length?ids.map(i=>{n+=cart[i];return `<div class="row"><div><div>${P[i].n}</div><small>${fmt(P[i].p)}</small></div><div class="qty"><button data-m="${i}">−</button><span>${cart[i]}</span><button data-p="${i}">+</button></div></div>`}).join(""):'<p style="color:var(--mut);padding:30px 0;text-align:center">Tu bolsa está vacía.</p>';
+ const c=calc();$("n").textContent=n;$("tot").textContent=fmt(c.tot);
+ $("shp").textContent=!c.t?"Sin productos":(c.d?"Cupón −"+fmt(c.d)+" · ":"")+(c.dom?(c.sh?"Envío "+fmt(c.sh):"Envío gratis"):"Recoger en tienda");
+ $("adr").style.display=c.dom?"":"none";ls.s("vt_c",cart);stepUI()}
+function stepUI(){[1,2,3].forEach(k=>$("s"+k).hidden=k!==step);
+ document.querySelectorAll(".sp li").forEach((l,k)=>l.className=k+1<step?"dn":k+1===step?"on":"");
+ $("bk").style.visibility=step>1?"visible":"hidden";$("pay").textContent=step<3?"Continuar":"Confirmar por WhatsApp";
+ $("ct").textContent=["Tu bolsa","¿Cómo lo recibes?","Pago y revisión"][step-1];
+ if(step===3)$("rv").innerHTML=Object.keys(cart).map(i=>`<div class="sumln"><span>${cart[i]} × ${P[i].n}</span><span>${fmt(P[i].p*cart[i])}</span></div>`).join("")}
+function go(x){step=x;stepUI()}
+document.querySelectorAll("input[name=ent]").forEach(r=>r.onchange=cartUI);
+$("cpb").onclick=()=>{cp=$("cpn").value.trim().toUpperCase()==="VOLT10"?1:0;cartUI();toast(cp?"Cupón aplicado: 10 %":"Código no válido")};
+$("bk").onclick=()=>go(step-1);
+$("pay").onclick=()=>{const ids=Object.keys(cart);if(!ids.length)return toast("Agrega algo primero");if(step===1)return go(2);
+ const nom=$("nom").value.trim(),tel=$("tel").value.replace(/\D/g,""),c=calc(),adr=$("adr").value.trim();
+ if(step===2){if(!nom)return toast("Escribe tu nombre");if(tel.length<10)return toast("Teléfono de 10 dígitos");if(c.dom&&!adr)return toast("Falta la dirección");return go(3)}
+ const id="V-"+(1000+Math.floor(Math.random()*9000)),pm=document.querySelector("input[name=pm]:checked").value;
+ const pedido={id,at:Date.now(),dom:c.dom,tot:c.tot,nom,items:ids.map(i=>({name:P[i].n,qty:cart[i],price:P[i].p})),phone:tel,address:c.dom?adr:"",payment:pm};
+ orders.unshift(pedido);ls.s("vt_o",orders.slice(0,20));
+ fetch("/api/voltio/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pedido)}).catch(()=>{});
+ const txt=`Pedido ${id} · Voltio\n`+ids.map(i=>`• ${cart[i]} × ${P[i].n} — ${fmt(P[i].p*cart[i])}`).join("\n")+(c.d?`\nDescuento: −${fmt(c.d)}`:"")+`\nEnvío: ${c.sh?fmt(c.sh):"gratis"}\nTotal: ${fmt(c.tot)}\nNombre: ${nom}\nTel: ${tel}\n${c.dom?"Entrega: "+adr:"Recoger en tienda"}\nPago: ${pm}${$("nt").value.trim()?"\nNotas: "+$("nt").value.trim():""}`;
+ const a=document.createElement("a");a.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;a.target="_blank";a.rel="noopener";a.click();
+ cart={};cp=0;cartUI();panel(false);$("tk").value=id;track();toast("Pedido "+id+" registrado");document.getElementById("pedido").scrollIntoView()};
+function track(){const v=$("tk").value.trim().toUpperCase(),o=orders.find(x=>x.id===v);
+ if(!v){$("tkr").innerHTML="";return}
+ if(!o){$("tkr").innerHTML='<p style="color:var(--mut);margin-top:14px">No encontramos ese pedido en este dispositivo. Revisa el número.</p>';return}
+ const m=(Date.now()-o.at)/6e4,k=m<2?0:m<10?1:m<30?2:3,L=["Recibido","Preparando",o.dom?"En camino":"Listo para recoger","Entregado"];
+ $("tkr").innerHTML=`<p style="margin-top:14px"><b>${o.id}</b> · ${fmt(o.tot)} · ${o.nom}</p><div class="stp">${L.map((l,i)=>`<div class="${i<=k?"ok":""}">${l}</div>`).join("")}</div><p style="color:var(--mut);font-size:12px;margin-top:12px">Seguimiento de demostración: el estado avanza con el tiempo.</p>`}
+$("tkb").onclick=track;$("tk").onkeydown=e=>{if(e.key==="Enter")track()};
+$("wal").onclick=e=>{e.preventDefault();window.open("https://wa.me/"+WA,"_blank","noopener")};
+// Sincroniza imágenes y pedidos guardados en MongoDB; localStorage queda como respaldo temporal.
+fetch("/api/voltio").then(r=>r.ok?r.json():null).then(d=>{
+ if(!d)return;
+ if(d.images&&typeof d.images==="object"){Object.assign(IM,d.images);P.forEach(x=>{if(IM[x.n])x.img=IM[x.n]});render()}
+ if(Array.isArray(d.orders)){orders=d.orders;ls.s("vt_o",orders.slice(0,20))}
+}).catch(()=>{});
+const th=ls.g("vt_th",null);const setT=t=>{document.documentElement.dataset.theme=t;$("th").textContent=t==="dark"?"☀":"☾"};
+if(th)setT(th);else setT(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+$("th").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";setT(t);ls.s("vt_th",t)};
+const AN=["Envío gratis desde $999","12 meses sin intereses con tarjetas participantes","30 días para devolver tu compra"];let ai=0;
+$("ann").textContent=AN[0];setInterval(()=>{ai=(ai+1)%AN.length;$("ann").textContent=AN[ai]},4000);
+const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1}):null;
+document.querySelectorAll("h2.t,.adv,.prof,.learn,.perks").forEach(e=>{e.classList.add("rv")});document.querySelectorAll(".rv").forEach(e=>io?io.observe(e):e.classList.add("in"));
+chips();render();cartUI();advise();
+</script>
+</body>
+</html>
